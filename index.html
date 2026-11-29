@@ -40,7 +40,14 @@
     .overview-top { display:flex; justify-content:space-between; align-items:end; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
     .overview-top h2 { font-size:25px; letter-spacing:-.8px; }
     .overview-top p { color:var(--muted); font-size:13px; }
-    .summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:22px; }
+    .summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:12px; }
+    .collection-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+    .collection-card { border:1px solid var(--line); background:white; border-radius:14px; padding:14px 18px; }
+    .collection-card .label { color:var(--muted); font-size:12px; font-weight:700; }
+    .collection-card strong { display:block; margin-top:5px; font-size:clamp(18px,3vw,25px); color:var(--green); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .collection-card.pending strong { color:var(--warn); }
+    .collection-card small { color:var(--muted); font-size:11px; }
+    .collection-card.pending { background:#fffaf7; }
     .summary-card { min-width:0; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); }
     .summary-card.prominent { color:white; background:linear-gradient(145deg,#0c756a,#084c48); border-color:transparent; }
     .summary-card .label { font-size:13px; color:var(--muted); }
@@ -96,6 +103,10 @@
     .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:12px; }
     .chip { color:#43665d; background:#eaf5f0; font-size:11px; font-weight:760; padding:4px 7px; border-radius:7px; }
     .chip.stopped { color:#8d5a46; background:#fff0e9; }
+    .chip.received { color:#08705a; background:#dff5eb; }
+    .chip.partial { color:#785800; background:#fff3d8; }
+    .chip.unpaid { color:#9d402b; background:#fff0e9; }
+    .chip.none { color:#71827b; background:#f0f3f1; }
     .class-foot { display:flex; align-items:center; justify-content:space-between; gap:9px; border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
     .class-foot span { font-size:12px; color:var(--muted); }
     .history-panel { margin-top:20px; }
@@ -136,6 +147,19 @@
     .message-actions { margin-top:12px; display:flex; gap:9px; flex-wrap:wrap; }
     .message-actions button { flex:1; }
     .mini-hint { font-size:12px; line-height:1.55; color:var(--muted); margin-top:7px; }
+    .receipt-section { background:#f7fbf9; border:1px solid #d7e9e0; border-radius:15px; padding:16px; margin-top:18px; }
+    .receipt-heading { display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+    .receipt-heading h3 { font-size:16px; }
+    .receipt-status { display:inline-flex; border-radius:100px; padding:5px 10px; font-size:12px; font-weight:780; background:#fff0e9; color:#99472e; }
+    .receipt-status.paid { background:#def5e8; color:#126849; }
+    .receipt-status.partial { background:#fff0cd; color:#805d0b; }
+    .receipt-status.empty { background:#e9efec; color:#637770; }
+    .receipt-fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+    .receipt-fields .field { margin:0; }
+    .receipt-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .receipt-actions .btn { flex:1; }
+    .receipt-note { font-size:12px; line-height:1.55; color:var(--muted); margin-top:10px; }
+    .receipt-note strong { color:var(--ink); }
     .field input { width:100%; border:1px solid #cadbd4; border-radius:10px; padding:11px 12px; background:#fff; color:var(--ink); min-height:45px; }
     .week-select { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:8px; }
     .week-select label { position:relative; cursor:pointer; }
@@ -151,7 +175,8 @@
     @media (max-width:570px) {
       .wrap { width:calc(100% - 24px); } .head { padding:13px 0; } .head .actions { width:100%; } .head .actions button { flex:1; }
       .head { flex-wrap:wrap; } h1 { font-size:19px; } main { padding-top:23px; }
-      .overview-top h2 { font-size:23px; } .summary { gap:8px; margin-bottom:14px; } .summary-card { padding:13px 10px; border-radius:13px; }
+      .overview-top h2 { font-size:23px; } .summary { gap:8px; margin-bottom:10px; } .summary-card { padding:13px 10px; border-radius:13px; }
+      .collection-summary { gap:8px; margin-bottom:14px; } .collection-card { padding:12px; } .receipt-fields { grid-template-columns:1fr; }
       .summary-card .label { font-size:11px; line-height:1.25; min-height:29px; } .summary-card strong { font-size:clamp(14px,4.2vw,21px); letter-spacing:-.5px; } .summary-card .hint { font-size:10px; }
       .panel { padding:13px; border-radius:15px; } .panel h3 { font-size:16px; } .panel-head { align-items:flex-start; gap:9px; } .months { width:100%; justify-content:space-between; }
       .month-picker { flex:1; max-width:none; } .days-head,.calendar { gap:3px; } .day { min-height:74px; border-radius:8px; padding:5px 1px; gap:4px; }
@@ -175,6 +200,10 @@
         <div class="summary-card"><div class="label">Đã đến ngày dạy</div><strong id="earnedSalary">0 ₫</strong><div class="hint" id="earnedSessions">0 buổi không vắng</div></div>
         <div class="summary-card"><div class="label">Buổi nghỉ / vắng</div><strong id="absentCount">0</strong><div class="hint" id="absentLoss">0 ₫ không tính lương</div></div>
       </div>
+      <div class="collection-summary" aria-live="polite">
+        <div class="collection-card"><div class="label">✓ Lương đã thu trong tháng</div><strong id="receivedSalary">0 ₫</strong><small id="receivedClasses">0 lớp đã ghi nhận thu</small></div>
+        <div class="collection-card pending"><div class="label">⌛ Lương đã dạy, chưa thu</div><strong id="outstandingSalary">0 ₫</strong><small id="outstandingClasses">0 lớp còn chờ thu</small></div>
+      </div>
     </section>
     <div class="layout">
       <section class="panel" aria-labelledby="calendarTitle">
@@ -184,9 +213,9 @@
         <div class="detail"><div class="detail-head"><h3 id="detailDate">Chi tiết ngày dạy</h3><span id="detailTotal" class="muted"></span></div><div id="lessons"></div></div>
       </section>
       <div>
-        <section class="panel" aria-labelledby="classesTitle"><div class="panel-head"><div><h3 id="classesTitle">Môn / lớp đang dạy</h3><p class="subtitle">Nhấn vào lớp để xem học phí, ngày nghỉ và tin nhắn phụ huynh</p></div><button type="button" id="addSmall" class="btn small primary">+ Thêm</button></div><div id="classList" class="list"></div></section>
+        <section class="panel" aria-labelledby="classesTitle"><div class="panel-head"><div><h3 id="classesTitle">Môn / lớp đang dạy</h3><p class="subtitle">Nhấn vào lớp để xem học phí, đánh dấu đã thu, ngày nghỉ và tin nhắn</p></div><button type="button" id="addSmall" class="btn small primary">+ Thêm</button></div><div id="classList" class="list"></div></section>
         <section class="panel history-panel" aria-labelledby="historyTitle"><div class="panel-head"><div><h3 id="historyTitle">Lịch sử thu nhập</h3><p class="subtitle">Chọn tháng để xem lại chi tiết</p></div></div><div id="history" class="history-grid"></div></section>
-        <p class="note"><strong>Cách tính:</strong> Mỗi buổi theo lịch được tính lương, trừ khi bạn đánh dấu <strong>Nghỉ / vắng</strong>. Với tháng hiện tại hoặc tương lai, <strong>Lương tháng</strong> là số tiền dự kiến; mục <strong>Đã đến ngày dạy</strong> chỉ tính các ngày không muộn hơn hôm nay. Dữ liệu lưu trên thiết bị này; hãy <strong>Sao lưu</strong> thường xuyên vì xóa dữ liệu Safari có thể làm mất lịch sử.</p>
+        <p class="note"><strong>Cách tính:</strong> Mỗi buổi theo lịch được tính lương, trừ khi bạn đánh dấu <strong>Nghỉ / vắng</strong>. Với tháng hiện tại hoặc tương lai, <strong>Lương tháng</strong> là số tiền dự kiến; mục <strong>Đã đến ngày dạy</strong> chỉ tính các ngày không muộn hơn hôm nay. Dữ liệu lưu trên thiết bị này; hãy <strong>Sao lưu</strong> thường xuyên vì xóa dữ liệu Safari có thể làm mất lịch sử. <strong>Đã thu</strong> là số tiền bạn tự xác nhận đã nhận từ phụ huynh; không đồng nghĩa với lương dự kiến của các buổi chưa diễn ra.</p>
       </div>
     </div>
   </main>
@@ -216,6 +245,19 @@
       </div>
       <div id="classDetailStats" class="class-stat-grid" aria-live="polite"></div>
       <p id="classDetailFootnote" class="mini-hint"></p>
+      <section class="receipt-section" aria-labelledby="receiptHeading">
+        <div class="receipt-heading"><h3 id="receiptHeading">Thu lương tháng này của lớp</h3><span id="receiptStatus" class="receipt-status">Chưa thu</span></div>
+        <p class="receipt-note" id="receiptSummary"></p>
+        <div class="receipt-fields">
+          <label class="field"><span>Tổng tiền đã nhận trong tháng (VNĐ)</span><input id="receiptAmount" type="number" min="0" max="1000000000000" step="1000" inputmode="numeric" placeholder="Ví dụ: 1200000"></label>
+          <label class="field"><span>Ngày nhận tiền</span><input id="receiptDate" type="date"></label>
+        </div>
+        <div class="receipt-actions">
+          <button type="button" class="btn primary" id="saveReceipt">✓ Lưu đã thu lương</button>
+          <button type="button" class="btn danger" id="clearReceipt" hidden>↶ Bỏ đánh dấu đã thu</button>
+        </div>
+        <p class="mini-hint">Mỗi lớp lưu tiền đã thu <strong>riêng theo từng tháng</strong>. Bạn có thể ghi nhận thu một phần hoặc cập nhật tổng tiền đã nhận. Số tiền này không tự đổi khi sửa lịch dạy.</p>
+      </section>
       <section class="class-section" aria-labelledby="classSessionsHeading">
         <div class="class-section-head"><h3 id="classSessionsHeading">Các ngày học và ngày nghỉ</h3><span id="classSessionSummary" class="muted"></span></div>
         <div id="classDetailSessions"></div>
@@ -254,7 +296,7 @@
     const orderDays = [1,2,3,4,5,6,0];
     const validDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(dateFrom(s).getTime()) && ymd(dateFrom(s).getFullYear(),dateFrom(s).getMonth(),dateFrom(s).getDate())===s;
     const newId = () => (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') ? crypto.randomUUID() : `lop-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-    let store = {classes:[], absence:{}};
+    let store = {classes:[], absence:{}, receipts:{}};
     let viewedMonth = today().slice(0,7);
     let selectedDay = today();
     let editingId = null;
@@ -276,7 +318,17 @@
       });
       const absence={};
       for(const [key,val] of Object.entries(value.absence)) if(val===true && key.length<150 && /^.+\|\d{4}-\d{2}-\d{2}$/.test(key)) absence[key]=true;
-      return {classes,absence};
+      const receipts={};
+      if(value.receipts!==undefined){
+        if(!value.receipts || typeof value.receipts!=='object' || Array.isArray(value.receipts))throw Error('Sổ thu lương không hợp lệ');
+        const ids=new Set(classes.map(c=>c.id));
+        for(const [key,entry] of Object.entries(value.receipts)){
+          if(key.length>180 || !/^.+\|\d{4}-(0[1-9]|1[0-2])$/.test(key) || !ids.has(key.slice(0,key.lastIndexOf('|'))))continue;
+          if(!entry || typeof entry!=='object' || !Number.isSafeInteger(entry.amount) || entry.amount<=0 || entry.amount>1000000000000 || !validDate(entry.receivedAt))throw Error('Bản ghi thu lương không hợp lệ');
+          receipts[key]={amount:entry.amount,receivedAt:entry.receivedAt};
+        }
+      }
+      return {classes,absence,receipts};
     }
     function persist(){ try { localStorage.setItem(KEY,JSON.stringify(store)); return true; } catch(e) { alert('Không thể lưu dữ liệu trên thiết bị. Hãy kiểm tra dung lượng hoặc chế độ riêng tư.'); return false; } }
     function notify(message){ const t=$('#toast'); t.textContent=message; t.classList.add('show'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>t.classList.remove('show'),2600); }
@@ -285,6 +337,24 @@
     function sessionsOn(date){ const weekday=dateFrom(date).getDay(); let result=[]; for(const c of store.classes){ const v=versionAt(c,date); if(v && v.weekdays.includes(weekday)){ const absent=!!store.absence[`${c.id}|${date}`]; result.push({id:c.id,subject:v.subject,student:v.student,fee:v.fee,date,absent}); } } return result.sort((a,b)=>a.subject.localeCompare(b.subject,'vi')); }
     function monthSessions(month){ const [y,m]=month.split('-').map(Number); const last=new Date(y,m,0).getDate(); const arr=[]; for(let d=1;d<=last;d++) arr.push(...sessionsOn(ymd(y,m-1,d))); return arr; }
     function summarize(month){ const ss=monthSessions(month), paid=ss.filter(s=>!s.absent), earlier=paid.filter(s=>s.date<=today()), absent=ss.filter(s=>s.absent); return {total:paid.reduce((a,s)=>a+s.fee,0), earned:earlier.reduce((a,s)=>a+s.fee,0), paid:paid.length, already:earlier.length, absences:absent.length, lost:absent.reduce((a,s)=>a+s.fee,0)}; }
+    function receiptKey(classId,month){return `${classId}|${month}`;}
+    function receiptOf(classId,month){return store.receipts[receiptKey(classId,month)] || null;}
+    function collectionForClass(c,month){
+      const d=detailsForClass(c,month), receipt=receiptOf(c.id,month), received=receipt?.amount || 0;
+      return {d,receipt,received,outstanding:Math.max(0,d.reportPay-received)};
+    }
+    function summarizeCollection(month){
+      let received=0,outstanding=0,receivedClasses=0,outstandingClasses=0;
+      for(const c of store.classes){const r=collectionForClass(c,month);received+=r.received;outstanding+=r.outstanding;if(r.receipt)receivedClasses++;if(r.outstanding>0)outstandingClasses++;}
+      return {received,outstanding,receivedClasses,outstandingClasses};
+    }
+    function receiptDisplay(c,month){
+      const {d,receipt,received}=collectionForClass(c,month);
+      if(!receipt)return d.reportPay>0 ? {name:'Chưa thu',style:'unpaid'} : {name:'Chưa phát sinh',style:'none'};
+      if(received<d.reportPay)return {name:'Đã thu một phần',style:'partial'};
+      if(d.monthlyPay>received && month>=today().slice(0,7))return {name:'Đã thu đến hiện tại',style:'received'};
+      return {name:'Đã thu đủ',style:'received'};
+    }
     function monthTitle(m){const [y,mo]=m.split('-');return `Tháng ${Number(mo)}/${y}`; }
     function dateLabel(s){ const d=dateFrom(s);return `${days[d.getDay()]}, ngày ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`; }
     function setViewedMonth(v){ if(!/^\d{4}-\d{2}$/.test(v))return; const [y,m]=v.split('-').map(Number); if(!Number.isInteger(y) || y<1900 || y>2200 || m<1 || m>12)return; viewedMonth=v; const last=new Date(y,m,0).getDate(); const selNum=selectedDay.slice(0,7)===v ? Number(selectedDay.slice(8)) : Math.min(Number(today().slice(8)),last); selectedDay=ymd(y,m-1,Math.min(selNum,last)); render(); }
@@ -300,6 +370,11 @@
       $('#earnedSessions').textContent=`${info.already} buổi tính đến hôm nay`;
       $('#absentCount').textContent=info.absences.toLocaleString('vi-VN');
       $('#absentLoss').textContent=`${fmt(info.lost)} không tính lương`;
+      const collection=summarizeCollection(viewedMonth);
+      $('#receivedSalary').textContent=fmt(collection.received);
+      $('#receivedClasses').textContent=`${collection.receivedClasses} lớp đã ghi nhận thu`;
+      $('#outstandingSalary').textContent=fmt(collection.outstanding);
+      $('#outstandingClasses').textContent=`${collection.outstandingClasses} lớp còn chờ thu`;
       renderCalendar(); renderSelectedDay(); renderClasses(); renderHistory();
       if($('#classDetailDialog').open && detailClassId) renderClassDetail();
     }
@@ -325,7 +400,8 @@
       const all=monthSessions(viewedMonth);
       $('#classList').innerHTML=store.classes.map(c=>{
         const rev=revisionForEdit(c,`${viewedMonth}-01`), isStopped=c.endDate && c.endDate<`${viewedMonth}-01`, ss=all.filter(s=>s.id===c.id), counted=ss.filter(s=>!s.absent), paid=counted.reduce((a,s)=>a+s.fee,0), absences=ss.length-counted.length;
-        return `<div class="class-card"><button type="button" class="class-open" data-open-class="${escapeHTML(c.id)}" aria-label="Xem chi tiết học phí và ngày nghỉ lớp ${escapeHTML(rev.subject)}"><div class="class-top"><div><div class="class-title">${escapeHTML(rev.subject)}</div><div class="class-student">${rev.student?escapeHTML(rev.student):'Không ghi tên học sinh'}</div></div><div class="class-fee">${shortMoney(rev.fee)}/buổi</div></div><div class="chips">${orderDays.filter(d=>rev.weekdays.includes(d)).map(d=>`<span class="chip">${days[d]}</span>`).join('')}${isStopped?'<span class="chip stopped">Đã ngừng</span>':''}</div><div class="class-foot"><span>${counted.length} buổi · ${fmt(paid)} · ${absences} nghỉ</span><span class="view-detail">Xem chi tiết ›</span></div></button><div class="class-controls"><button type="button" class="btn small" data-edit="${escapeHTML(c.id)}">Sửa lịch / học phí</button></div></div>`;
+        const status=receiptDisplay(c,viewedMonth), receipt=receiptOf(c.id,viewedMonth);
+        return `<div class="class-card"><button type="button" class="class-open" data-open-class="${escapeHTML(c.id)}" aria-label="Xem chi tiết học phí, thu lương và ngày nghỉ lớp ${escapeHTML(rev.subject)}"><div class="class-top"><div><div class="class-title">${escapeHTML(rev.subject)}</div><div class="class-student">${rev.student?escapeHTML(rev.student):'Không ghi tên học sinh'}</div></div><div class="class-fee">${shortMoney(rev.fee)}/buổi</div></div><div class="chips">${orderDays.filter(d=>rev.weekdays.includes(d)).map(d=>`<span class="chip">${days[d]}</span>`).join('')}${isStopped?'<span class="chip stopped">Đã ngừng</span>':''}<span class="chip ${status.style}">${status.name}</span></div><div class="class-foot"><span>${counted.length} buổi · ${fmt(paid)} · ${absences} nghỉ${receipt?` · Thu ${fmt(receipt.amount)}`:''}</span><span class="view-detail">Xem chi tiết ›</span></div></button><div class="class-controls"><button type="button" class="btn small" data-edit="${escapeHTML(c.id)}">Sửa lịch / học phí</button><button type="button" class="btn small primary" data-open-class="${escapeHTML(c.id)}">${receipt?'Sửa thu lương':'✓ Đã thu lương'}</button></div></div>`;
       }).join('');
     }
     function classSessions(c, month){ return monthSessions(month).filter(s=>s.id===c.id); }
@@ -353,7 +429,14 @@
         `• Ngày nghỉ/vắng (không tính phí): ${reportAbsences.length} buổi${reportAbsences.length?` – ${formattedDates(reportAbsences)}`:''}.`
       ];
       if(futureAbsences.length)lines.push(`• Ngày đã báo nghỉ sắp tới: ${formattedDates(futureAbsences)} (không tính phí).`);
-      lines.push(`• Cách tính: ${lineFee}.`,`• Tổng học phí${month>=currentMonth?' tạm tính đến hiện tại':''}: ${fmt(d.reportPay)}.`, '',`Em cảm ơn cô/chú ạ!`);
+      lines.push(`• Cách tính: ${lineFee}.`,`• Tổng học phí${month>=currentMonth?' tạm tính đến hiện tại':''}: ${fmt(d.reportPay)}.`);
+      const receipt=receiptOf(c.id,month);
+      if(receipt){
+        lines.push(`• Đã nhận: ${fmt(receipt.amount)} (ngày ${dateFrom(receipt.receivedAt).toLocaleDateString('vi-VN')}).`);
+        if(receipt.amount<d.reportPay)lines.push(`• Số tiền còn lại tính đến hiện tại: ${fmt(d.reportPay-receipt.amount)}.`);
+        else lines.push('• Trạng thái: Đã thanh toán học phí đã tính đến hiện tại.');
+      }
+      lines.push('',`Em cảm ơn cô/chú ạ!`);
       return lines.join('\n');
     }
     function renderClassDetail({resetMessage=true}={}){
@@ -365,12 +448,36 @@
       $('#classDetailStudent').textContent=(rev.student?`Học sinh: ${rev.student} · `:'')+`${monthTitle(detailMonth)} · ${fmt(rev.fee)}/buổi (mức hiện tại)`;
       $('#classDetailStats').innerHTML=`<div class="class-stat"><span class="label">${detailMonth>=currentMonth?'Lương dự kiến':'Lương cả tháng'}</span><strong>${fmt(d.monthlyPay)}</strong></div><div class="class-stat"><span class="label">Đã đến ngày (không vắng)</span><strong>${d.attended.length} buổi</strong></div><div class="class-stat"><span class="label">Nghỉ / vắng</span><strong>${d.absences.length} buổi</strong></div>`;
       $('#classDetailFootnote').textContent=`Học phí của các buổi đã đến ngày: ${fmt(d.reportPay)}. ${detailMonth>=currentMonth?'Lương dự kiến cả tháng có thể bao gồm buổi học trong tương lai.':'Đã tổng kết toàn bộ các ngày có lịch trong tháng.'}`;
+      const collection=collectionForClass(c,detailMonth), status=receiptDisplay(c,detailMonth);
+      $('#receiptStatus').textContent=status.name;
+      $('#receiptStatus').className=`receipt-status ${status.style==='received'?'paid':status.style==='partial'?'partial':status.style==='none'?'empty':''}`;
+      $('#receiptSummary').textContent=`Đã đến ngày dạy: ${fmt(d.reportPay)} · Đã nhận: ${fmt(collection.received)} · Chưa thu: ${fmt(collection.outstanding)}${collection.receipt?` · Ngày nhận gần nhất: ${dateFrom(collection.receipt.receivedAt).toLocaleDateString('vi-VN')}`:''}.`;
+      $('#receiptAmount').value=collection.receipt?.amount ?? (d.reportPay||'');
+      $('#receiptDate').value=collection.receipt?.receivedAt || today();
+      $('#clearReceipt').hidden=!collection.receipt;
       $('#classSessionSummary').textContent=`${d.ss.length} buổi theo lịch`;
       $('#classDetailSessions').innerHTML=d.ss.length?d.ss.map(s=>{
         const future=s.date>today();
         return `<div class="detail-session"><div><div class="session-date">${escapeHTML(dateLabel(s.date))}</div><div class="session-fee">${fmt(s.fee)} / buổi</div></div><div class="session-right">${future?'<span class="session-future">Sắp tới</span>':!s.absent?'<span class="session-attended">Tính lương</span>':''}<label class="absent-flag"><input type="checkbox" data-class-absence="${escapeHTML(s.id)}" data-class-date="${s.date}" ${s.absent?'checked':''}><span>Nghỉ / vắng</span></label></div></div>`;
       }).join(''):'<div class="empty">Tháng này chưa có buổi nào theo lịch của lớp.</div>';
       if(resetMessage)$('#parentMessage').value=buildParentMessage(c,detailMonth);
+    }
+    function saveReceipt(){
+      const c=store.classes.find(x=>x.id===detailClassId);if(!c)return;
+      const amount=Number($('#receiptAmount').value),receivedAt=$('#receiptDate').value;
+      if(!$('#receiptAmount').value.trim() || !Number.isSafeInteger(amount) || amount<=0 || amount>1000000000000 || !validDate(receivedAt)){alert('Hãy nhập số tiền thực nhận lớn hơn 0 và ngày nhận hợp lệ. Nếu chưa nhận tiền, hãy chọn Bỏ đánh dấu đã thu.');return;}
+      const d=detailsForClass(c,detailMonth);
+      if(amount>d.reportPay && !confirm(`Số tiền nhập (${fmt(amount)}) lớn hơn số học phí đã đến ngày (${fmt(d.reportPay)}). Nếu phụ huynh trả trước, bạn vẫn có thể lưu. Tiếp tục?`))return;
+      const key=receiptKey(c.id,detailMonth), old=store.receipts[key];
+      store.receipts[key]={amount,receivedAt};
+      if(!persist()){if(old)store.receipts[key]=old;else delete store.receipts[key];return;}
+      render();notify(`Đã ghi nhận thu ${fmt(amount)} của ${monthTitle(detailMonth).toLowerCase()}`);
+    }
+    function clearReceipt(){
+      const key=receiptKey(detailClassId,detailMonth),old=store.receipts[key];if(!old)return;
+      if(!confirm(`Bỏ ghi nhận đã thu ${fmt(old.amount)} của ${monthTitle(detailMonth).toLowerCase()}? Lịch dạy và ngày nghỉ sẽ được giữ nguyên.`))return;
+      delete store.receipts[key];if(!persist()){store.receipts[key]=old;return;}
+      render();notify('Đã bỏ đánh dấu thu lương');
     }
     function showClassDetail(id){
       if(!store.classes.some(c=>c.id===id))return;
@@ -396,7 +503,7 @@
       try{await navigator.share({text:message});}catch(err){if(err.name!=='AbortError')alert('Không thể mở chia sẻ. Bạn có thể dùng nút Sao chép để gửi tin.');}
     }
     function renderHistory(){
-      const now=today().slice(0,7); let out=''; for(let i=0;i<6;i++){const month=addMonth(now,-i), data=summarize(month); out+=`<button type="button" data-history="${month}" class="history-item"><span>${monthTitle(month)}</span><strong>${fmt(data.total)}</strong><span>${data.paid} buổi · ${data.absences} vắng</span></button>`; } $('#history').innerHTML=out;
+      const now=today().slice(0,7); let out=''; for(let i=0;i<6;i++){const month=addMonth(now,-i), data=summarize(month), money=summarizeCollection(month); out+=`<button type="button" data-history="${month}" class="history-item"><span>${monthTitle(month)}</span><strong>${fmt(data.total)}</strong><span>${data.paid} buổi · ${data.absences} vắng</span><span>Đã thu: ${fmt(money.received)}</span><span>Còn thu: ${fmt(money.outstanding)}</span></button>`; } $('#history').innerHTML=out;
     }
     function showForm(id=null){
       editingId=id;
@@ -443,9 +550,10 @@
       if(!confirm(`XÓA VĨNH VIỄN lớp "${name}" và toàn bộ lịch sử lương của lớp này? Hành động này không thể hoàn tác nếu chưa sao lưu.`))return;
       store.classes=store.classes.filter(x=>x.id!==editingId);
       Object.keys(store.absence).forEach(k=>{if(k.startsWith(`${editingId}|`))delete store.absence[k];});
+      Object.keys(store.receipts).forEach(k=>{if(k.startsWith(`${editingId}|`))delete store.receipts[k];});
       if(!persist())return;hideForm();render();notify('Đã xóa lớp');
     }
-    function backup(){const data=JSON.stringify({format:'luong-gia-su-v1',exportedAt:new Date().toISOString(),classes:store.classes,absence:store.absence},null,2);
+    function backup(){const data=JSON.stringify({format:'luong-gia-su-v3',exportedAt:new Date().toISOString(),classes:store.classes,absence:store.absence,receipts:store.receipts},null,2);
       const blob=new Blob([data],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`luong-gia-su-sao-luu-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);notify('Đã tạo file sao lưu JSON');
     }
     async function restore(e){const file=e.target.files?.[0];e.target.value='';if(!file)return;
@@ -477,6 +585,8 @@
     $('#detailPrev').addEventListener('click',()=>setDetailMonth(addMonth(detailMonth,-1)));
     $('#detailNext').addEventListener('click',()=>setDetailMonth(addMonth(detailMonth,1)));
     $('#detailMonth').addEventListener('change',e=>setDetailMonth(e.target.value));
+    $('#saveReceipt').addEventListener('click',saveReceipt);
+    $('#clearReceipt').addEventListener('click',clearReceipt);
     $('#classDetailSessions').addEventListener('change',e=>{
       const input=e.target.closest('[data-class-absence]');if(!input)return;
       const date=input.dataset.classDate, id=input.dataset.classAbsence;

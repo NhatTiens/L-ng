@@ -1,4 +1,4 @@
-const CACHE_NAME = 'luong-gia-su-v2';
+const CACHE_NAME = 'luong-gia-su-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
