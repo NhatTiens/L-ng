@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b6b61">
+  <meta name="theme-color" content="#075e55">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Lương Gia Sư">
@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" href="./icon-192.png" type="image/png">
-  <title>Lương Gia Sư – Lịch dạy & thu nhập</title>
+  <title>Lương Gia Sư – V5</title>
   <style>
     :root { color-scheme:light; --bg:#f4f7f6; --surface:#fff; --ink:#15312e; --muted:#697f7a; --line:#dfe8e5; --mint:#e9f6f0; --green:#0b6b61; --dark:#084f49; --blue:#ecf2ff; --warn:#a94d33; --warnbg:#fff0e9; --shadow:0 10px 35px rgba(18,56,50,.055); --radius:19px; }
     * { box-sizing:border-box; }
@@ -277,87 +277,103 @@
     }
     @media (prefers-reduced-motion: reduce){.app-view.active{animation:none}}
   </style>
+  <link rel="stylesheet" href="./v5.css">
 </head>
 <body>
-  <header><div class="wrap head">
-    <div class="identity"><div class="logo" aria-hidden="true">₫</div><div><h1>Lương Gia Sư</h1><p class="subtitle">Lịch dạy thông minh · Tính lương tự động</p></div></div>
-    <div class="actions"><button type="button" id="addBtn" class="btn primary">+ Thêm lớp</button></div>
-  </div></header>
-  <nav class="tab-nav wrap" aria-label="Các mục trong ứng dụng">
-    <button type="button" class="nav-tab active" data-view="dashboard" aria-current="page"><span class="nav-symbol">⌂</span><span>Tổng quan</span></button>
-    <button type="button" class="nav-tab" data-view="calendar"><span class="nav-symbol">▦</span><span>Lịch dạy</span></button>
-    <button type="button" class="nav-tab" data-view="classes"><span class="nav-symbol">▤</span><span>Lớp học</span></button>
-    <button type="button" class="nav-tab" data-view="makeups"><span class="nav-symbol">↺</span><span>Học bù</span></button>
-    <button type="button" class="nav-tab" data-view="payments"><span class="nav-symbol">₫</span><span>Thu lương</span></button>
-    <button type="button" class="nav-tab" data-view="reports"><span class="nav-symbol">▥</span><span>Báo cáo</span></button>
-  </nav>
-  <main class="wrap app-main">
-    <div class="app-page-top">
-      <div><p class="eyebrow">LƯƠNG GIA SƯ · V4</p><h2 id="pageTitle">Dashboard</h2><p id="pageSubtitle" class="muted">Nắm nhanh các lớp dạy và số tiền cần thu.</p></div>
-      <div class="months main-months"><button type="button" class="arrow-btn" id="prevMonth" aria-label="Tháng trước">‹</button><input id="monthPicker" class="month-picker" type="month" aria-label="Chọn tháng cần xem"><button type="button" class="arrow-btn" id="nextMonth" aria-label="Tháng sau">›</button></div>
+  <header class="site-header">
+    <div class="wrap head">
+      <div class="identity"><div class="avatar" aria-hidden="true">GS</div><div class="greeting"><span>QUẢN LÝ GIA SƯ</span><h1>Xin chào! <em>👋</em></h1></div></div>
+      <div class="actions"><button type="button" id="addBtn" class="top-add" aria-label="Thêm lớp học"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
     </div>
-
+  </header>
+  <nav class="tab-nav wrap" aria-label="Các mục trong ứng dụng">
+    <button type="button" class="nav-tab active" data-view="dashboard" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Tổng quan</span></button>
+    <button type="button" class="nav-tab" data-view="calendar"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>Lịch dạy</span></button>
+    <button type="button" class="nav-tab" data-view="classes"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5.5c0-1.5 1.2-2.5 2.7-2.5H20v17H6.7C5.2 20 4 21 4 21.5z"/><path d="M4 18c.5-1.4 1.5-2 3-2h13M8 7h8M8 10h6"/></svg><span>Lớp học</span></button>
+    <button type="button" class="nav-tab" data-view="makeups"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg><span>Học bù</span></button>
+    <button type="button" class="nav-tab" data-view="reports"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11h4v9M10 20V4h4v16M16 20v-7h4v7M3 20h18"/></svg><span>Báo cáo</span></button>
+  </nav>
+  <main class="app-main">
+    <div class="app-page-top">
+      <div class="wrap page-heading">
+        <div><p class="eyebrow" id="pageEyebrow">THÔNG TIN THÁNG</p><h2 id="pageTitle">Tổng quan</h2><p id="pageSubtitle" class="muted">Thu nhập và lịch dạy của bạn.</p></div>
+        <div class="months main-months"><button type="button" class="arrow-btn" id="prevMonth" aria-label="Tháng trước">‹</button><input id="monthPicker" class="month-picker" type="month" aria-label="Chọn tháng cần xem"><button type="button" class="arrow-btn" id="nextMonth" aria-label="Tháng sau">›</button></div>
+      </div>
+    </div>
+    <div class="wrap page-content">
     <section id="view-dashboard" class="app-view active" aria-label="Dashboard tổng hợp">
-      <div class="summary">
-        <div class="summary-card prominent"><div class="label" id="mainSalaryLabel">Lương tháng dự kiến</div><strong id="monthSalary">0 ₫</strong><div class="hint" id="monthSessions">0 buổi dạy</div></div>
-        <div class="summary-card"><div class="label">Lương đã đến ngày</div><strong id="earnedSalary">0 ₫</strong><div class="hint" id="earnedSessions">0 buổi</div></div>
-        <div class="summary-card"><div class="label">Ngày / buổi nghỉ</div><strong id="absentCount">0</strong><div class="hint" id="absentLoss">0 ₫ không tính</div></div>
+      <div class="hero-income">
+        <div class="hero-top"><span class="hero-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 10h18M16 15h2M5 6V4a2 2 0 0 1 2-2h10"/></svg></span><span class="hero-graph" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+        <div class="hero-label" id="mainSalaryLabel">Thu nhập dự kiến</div><strong id="monthSalary">0 ₫</strong><div class="hero-hint" id="monthSessions">0 buổi học trong tháng</div>
+        <div class="hero-ellipse" aria-hidden="true"></div>
       </div>
-      <div class="collection-summary">
-        <div class="collection-card"><div class="label">✓ Đã thu trong tháng</div><strong id="receivedSalary">0 ₫</strong><small id="receivedClasses">0 lớp đã ghi nhận</small></div>
-        <div class="collection-card pending"><div class="label">⌛ Lương đã dạy, còn chưa thu</div><strong id="outstandingSalary">0 ₫</strong><small id="outstandingClasses">0 lớp đang chờ</small></div>
+      <div class="quick-stats">
+        <div class="quick-stat mint"><span class="stat-symbol"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span><strong id="dashRegularCount">0</strong><span>Buổi học thường</span></div>
+        <div class="quick-stat lilac"><span class="stat-symbol"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></span><strong id="dashMakeupCount">0</strong><span>Buổi học bù</span></div>
+        <div class="quick-stat peach"><span class="stat-symbol"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5.5c0-1.5 1.2-2.5 2.7-2.5H20v17H6.7C5.2 20 4 21 4 21.5z"/><path d="M4 18c.5-1.4 1.5-2 3-2h13M8 7h8M8 10h6"/></svg></span><strong id="dashClassCount">0</strong><span>Lớp đang dạy</span></div>
+        <div class="quick-stat blue"><span class="stat-symbol"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><strong id="absentCount">0</strong><span>Buổi nghỉ / vắng</span></div>
       </div>
-      <div class="kpi-ribbon"><div><strong id="dashClassCount">0</strong><span>Lớp đang dạy</span></div><div><strong id="dashRegularCount">0</strong><span>Buổi thường</span></div><div><strong id="dashMakeupCount">0</strong><span>Buổi học bù</span></div></div>
+      <div class="earned-strip"><div><span>Thu nhập đã đến ngày</span><strong id="earnedSalary">0 ₫</strong><small id="earnedSessions">0 buổi đã đến ngày</small></div><div class="earned-symbol"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 10h18M16 15h2M5 6V4a2 2 0 0 1 2-2h10"/></svg></div></div>
+      <div class="finance-grid">
+        <button class="finance-box paid" type="button" data-goto="payments"><span><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Đã thu</span><strong id="receivedSalary">0 ₫</strong><small id="receivedClasses">0 lớp</small></button>
+        <button class="finance-box due" type="button" data-goto="payments"><span><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Còn chưa thu</span><strong id="outstandingSalary">0 ₫</strong><small id="outstandingClasses">0 lớp</small></button>
+      </div>
       <div class="dashboard-grid">
-        <section class="panel"><div class="panel-head"><div><h3>Lịch sắp tới</h3><p class="subtitle">Các buổi dạy trong 7 ngày tới</p></div><button type="button" class="btn small" data-goto="calendar">Xem lịch ›</button></div><div id="dashboardUpcoming" class="compact-list"></div></section>
-        <section class="panel"><div class="panel-head"><div><h3>Khoản cần thu</h3><p class="subtitle">Lương đã đến ngày nhưng chưa nhận</p></div><button type="button" class="btn small" data-goto="payments">Xem tất cả ›</button></div><div id="dashboardPending" class="compact-list"></div></section>
+        <section class="panel panel-flat"><div class="panel-head"><div><h3>Lịch dạy sắp tới</h3><p class="subtitle">Các buổi trong 7 ngày tiếp theo</p></div><button type="button" class="text-link" data-goto="calendar">Xem tất cả <svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div><div id="dashboardUpcoming" class="compact-list"></div></section>
+        <section class="panel panel-flat"><div class="panel-head"><div><h3>Học phí chờ thu</h3><p class="subtitle">Các lớp còn tiền chưa nhận</p></div><button type="button" class="text-link" data-goto="payments">Xem tất cả <svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div><div id="dashboardPending" class="compact-list"></div></section>
       </div>
+      <p id="absentLoss" class="sr-only">0 ₫ không tính lương</p>
     </section>
 
     <section id="view-calendar" class="app-view" aria-label="Lịch dạy">
-      <section class="panel" aria-labelledby="calendarTitle">
-        <div class="panel-head"><div><h3 id="calendarTitle">Lịch dạy theo tháng</h3><p class="subtitle">Nhấn ngày để xem lớp và đánh dấu nghỉ</p></div><button type="button" class="btn primary small" id="quickMakeup">+ Học bù</button></div>
-        <div class="legend"><span><i class="legend-dot normal"></i> Ngày học</span><span><i class="legend-dot makeup"></i> Học bù</span><span><i class="legend-dot absent"></i> Nghỉ / vắng</span></div>
-        <div class="days-head" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
-        <div id="calendar" class="calendar calendar-v4" role="group" aria-label="Các ngày trong tháng"></div>
-        <div class="detail"><div class="detail-head"><h3 id="detailDate">Chi tiết ngày dạy</h3><span id="detailTotal" class="muted"></span></div><div id="lessons"></div></div>
+      <section class="panel calendar-panel" aria-labelledby="calendarTitle">
+        <div class="panel-head"><div><h3 id="calendarTitle">Lịch dạy của bạn</h3><p class="subtitle">Chạm vào ngày để xem và đánh dấu nghỉ</p></div><button type="button" class="btn primary small" id="quickMakeup"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Học bù</button></div>
+        <div class="calendar-inner">
+          <div class="days-head" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+          <div id="calendar" class="calendar calendar-v4" role="group" aria-label="Các ngày trong tháng"></div>
+        </div>
+        <div class="legend"><span><i class="legend-dot normal"></i> Học thường</span><span><i class="legend-dot makeup"></i> Học bù</span><span><i class="legend-dot absent"></i> Nghỉ / vắng</span></div>
+        <div class="detail"><div class="detail-head"><h3 id="detailDate">Chi tiết ngày</h3><span id="detailTotal" class="detail-pill"></span></div><div id="lessons"></div></div>
       </section>
     </section>
 
     <section id="view-classes" class="app-view" aria-label="Danh sách lớp học">
-      <section class="panel" aria-labelledby="classesTitle"><div class="panel-head"><div><h3 id="classesTitle">Danh sách lớp học</h3><p class="subtitle">Mỗi lớp có học phí, ngày nghỉ và tin nhắn báo phụ huynh riêng</p></div><button type="button" id="addSmall" class="btn small primary">+ Thêm lớp</button></div><div id="classList" class="class-grid"></div></section>
+      <div class="classes-toolbar"><label class="search-field"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="classSearch" placeholder="Tìm tên lớp, học sinh..." aria-label="Tìm lớp học"></label><button type="button" id="addSmall" class="btn primary add-class"><svg class="ui-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Thêm lớp</button></div>
+      <div class="filter-row" role="group" aria-label="Lọc lớp"><button type="button" class="filter-chip selected" data-class-filter="all">Tất cả</button><button type="button" class="filter-chip" data-class-filter="active">Đang dạy</button><button type="button" class="filter-chip" data-class-filter="stopped">Đã kết thúc</button><span id="classCountLabel" class="filter-count"></span></div>
+      <section class="panel classes-panel"><div id="classList" class="class-grid"></div></section>
     </section>
 
     <section id="view-makeups" class="app-view" aria-label="Quản lý học bù">
-      <div class="dashboard-grid makeup-grid">
-        <section class="panel"><div class="panel-head"><div><h3>Thêm lịch học bù</h3><p class="subtitle">Lịch học bù tách biệt với lịch học thường</p></div></div>
+      <div class="makeup-toolbar"><div><strong>Buổi học bù</strong><p class="subtitle" id="makeupSummary">Trong tháng đang chọn</p></div><button type="button" id="toggleMakeupForm" class="btn primary">+ Thêm học bù</button></div>
+      <div class="makeup-layout">
+        <section class="panel" id="makeupEditor" hidden><div class="panel-head"><div><h3>Thông tin buổi học bù</h3><p class="subtitle">Chọn lớp, ngày và nội dung ghi chú</p></div></div>
           <form id="makeupForm" class="makeup-form">
             <label class="field"><span>Chọn lớp *</span><select id="makeupClass" required><option value="">-- Chọn lớp --</option></select></label>
             <label class="field"><span>Ngày học bù *</span><input id="makeupDate" type="date" required></label>
-            <label class="field"><span>Ghi chú (không bắt buộc)</span><input id="makeupNote" type="text" maxlength="180" placeholder="Ví dụ: Học bù cho buổi nghỉ 23/11"></label>
-            <p class="mini-hint">Buổi học bù tự lấy tiền/buổi của lớp vào ngày được chọn và <strong>được cộng thêm vào lương tháng</strong>. Nếu đây là buổi dạy bù cho một ngày nghỉ, hãy nhớ đánh dấu nghỉ ở ngày cũ để không tính hai lần.</p>
-            <div class="mini-actions"><button class="btn primary" id="saveMakeup" type="submit">+ Lưu buổi học bù</button><button class="btn" type="button" id="cancelMakeup" hidden>Hủy sửa</button></div>
+            <label class="field"><span>Ghi chú (tùy chọn)</span><input id="makeupNote" type="text" maxlength="180" placeholder="VD: Bù buổi nghỉ 23/11"></label>
+            <p class="mini-hint">Học bù được cộng vào thu nhập. Nếu bù cho một buổi nghỉ, hãy đánh dấu nghỉ ở lịch cũ để tránh tính lương hai lần.</p>
+            <div class="mini-actions"><button class="btn primary" id="saveMakeup" type="submit">+ Lưu buổi học bù</button><button class="btn" type="button" id="cancelMakeup">Đóng</button></div>
           </form>
         </section>
-        <section class="panel"><div class="panel-head"><div><h3>Các buổi học bù</h3><p class="subtitle" id="makeupSummary">Trong tháng đang chọn</p></div></div><div id="makeupList" class="compact-list"></div></section>
+        <section class="panel makeup-list-panel"><div id="makeupList" class="compact-list"></div></section>
       </div>
     </section>
 
     <section id="view-payments" class="app-view" aria-label="Quản lý thu lương">
-      <div class="summary payment-summary"><div class="summary-card"><div class="label">Đã nhận trong tháng</div><strong id="paymentReceived">0 ₫</strong><div class="hint">Theo xác nhận thu của bạn</div></div><div class="summary-card"><div class="label">Chưa thu (đã dạy)</div><strong id="paymentPending">0 ₫</strong><div class="hint">Không tính buổi tương lai</div></div><div class="summary-card"><div class="label">Lương dự kiến</div><strong id="paymentProjected">0 ₫</strong><div class="hint">Không tính các buổi vắng</div></div></div>
-      <section class="panel"><div class="panel-head"><div><h3>Thu lương theo lớp</h3><p class="subtitle">Nhấn từng lớp để ghi số tiền đã nhận và ngày thu</p></div></div><div id="paymentList" class="class-grid"></div></section>
+      <div class="section-switch"><button type="button" data-goto="reports">Tổng hợp</button><button type="button" data-goto="payments" class="active">Thu lương</button></div>
+      <div class="summary payment-summary"><div class="summary-card"><div class="label">Đã thu trong tháng</div><strong id="paymentReceived">0 ₫</strong><div class="hint">Đã xác nhận thanh toán</div></div><div class="summary-card"><div class="label">Còn chưa thu</div><strong id="paymentPending">0 ₫</strong><div class="hint">Các buổi đã đến ngày</div></div><div class="summary-card"><div class="label">Dự kiến</div><strong id="paymentProjected">0 ₫</strong><div class="hint">Không gồm buổi vắng</div></div></div>
+      <section class="panel"><div class="panel-head"><div><h3>Học phí theo lớp</h3><p class="subtitle">Chọn lớp để ghi ngày và số tiền đã nhận</p></div></div><div id="paymentList" class="class-grid"></div></section>
     </section>
 
     <section id="view-reports" class="app-view" aria-label="Báo cáo và sao lưu">
-      <div class="dashboard-grid">
-        <section class="panel history-panel"><div class="panel-head"><div><h3>Lịch sử các tháng</h3><p class="subtitle">Lương dự kiến, số buổi, đã thu và còn thu</p></div></div><div id="history" class="history-grid"></div></section>
-        <section class="panel"><div class="panel-head"><div><h3>Sao lưu & khôi phục</h3><p class="subtitle">Giữ dữ liệu của bạn khi đổi thiết bị</p></div></div>
-          <div class="settings-actions"><button type="button" id="backupBtn" class="btn primary">↓ Tải bản sao lưu JSON</button><button type="button" id="restoreBtn" class="btn">↑ Khôi phục từ JSON</button></div>
-          <p class="mini-hint">Ứng dụng vẫn lưu dữ liệu trên chính iPhone bằng khóa của phiên bản cũ. Nâng cấp không tự đồng bộ iPhone và Windows. <strong>Hãy sao lưu trước khi cập nhật</strong> và không xóa ứng dụng khi chưa sao lưu.</p>
-          <div class="version-note">Phiên bản V4 · Giao diện chia trang, Dashboard và quản lý học bù</div>
-        </section>
-      </div>
+      <div class="section-switch"><button type="button" data-goto="reports" class="active">Tổng hợp</button><button type="button" data-goto="payments">Thu lương</button></div>
+      <div class="reports-hero"><span>Tổng thu nhập dự kiến trong tháng</span><strong id="reportTotal">0 ₫</strong><p id="reportFootnote">Thống kê theo lịch học thực tế</p></div>
+      <div class="reports-breakdown"><div class="breakdown collected"><span>✓ Đã thu</span><strong id="reportCollected">0 ₫</strong></div><div class="breakdown outstanding"><span>◷ Còn thu</span><strong id="reportOutstanding">0 ₫</strong></div></div>
+      <section class="panel" aria-labelledby="chartTitle"><div class="panel-head"><div><h3 id="chartTitle">Biểu đồ thu nhập</h3><p class="subtitle">6 tháng gần đây</p></div></div><div id="incomeChart" class="income-chart" role="img" aria-label="Biểu đồ thu nhập sáu tháng"></div></section>
+      <section class="panel history-panel"><div class="panel-head"><div><h3>Lịch sử thu nhập</h3><p class="subtitle">Xem lại số buổi và học phí theo tháng</p></div></div><div id="history" class="history-grid"></div></section>
+      <section class="panel backup-panel"><div class="panel-head"><div><h3>Sao lưu dữ liệu</h3><p class="subtitle">Giữ dữ liệu an toàn khi đổi điện thoại</p></div></div><div class="settings-actions"><button type="button" id="backupBtn" class="btn primary">↓ Sao lưu JSON</button><button type="button" id="restoreBtn" class="btn">↑ Khôi phục JSON</button></div><p class="mini-hint">Dữ liệu vẫn được lưu cục bộ trên iPhone và sử dụng khóa lưu V3/V4. Hãy sao lưu trước khi nâng cấp hoặc đổi thiết bị. App chưa tự đồng bộ giữa các máy.</p><div class="version-note">Lương Gia Sư V5 · Giao diện thiết kế lại</div></section>
     </section>
+    </div>
   </main>
 
   <dialog id="classDialog" aria-labelledby="dialogTitle"><div class="dialog-body"><div class="dialog-head"><div><div class="eyebrow">Thiết lập lịch dạy</div><h2 id="dialogTitle">Thêm lớp mới</h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Đóng">×</button></div>
@@ -384,9 +400,15 @@
         <input type="month" class="month-picker" id="detailMonth" aria-label="Chọn tháng xem riêng cho lớp">
         <button type="button" id="detailNext" class="arrow-btn" aria-label="Tháng sau">›</button>
       </div>
-      <div id="classDetailStats" class="class-stat-grid" aria-live="polite"></div>
-      <p id="classDetailFootnote" class="mini-hint"></p>
-      <section class="receipt-section" aria-labelledby="receiptHeading">
+      <div class="detail-subnav" role="tablist" aria-label="Thông tin lớp học">
+        <button type="button" class="selected" data-detail-tab="summary">Tổng quan</button>
+        <button type="button" data-detail-tab="schedule">Lịch học</button>
+        <button type="button" data-detail-tab="salary">Lương</button>
+        <button type="button" data-detail-tab="message">Gửi tin</button>
+      </div>
+      <div class="detail-pane selected" data-detail-pane="summary"><div id="classDetailStats" class="class-stat-grid" aria-live="polite"></div>
+      <p id="classDetailFootnote" class="mini-hint"></p></div>
+      <section class="receipt-section detail-pane" data-detail-pane="salary" aria-labelledby="receiptHeading">
         <div class="receipt-heading"><h3 id="receiptHeading">Thu lương tháng này của lớp</h3><span id="receiptStatus" class="receipt-status">Chưa thu</span></div>
         <p class="receipt-note" id="receiptSummary"></p>
         <div class="receipt-fields">
@@ -399,12 +421,12 @@
         </div>
         <p class="mini-hint">Mỗi lớp lưu tiền đã thu <strong>riêng theo từng tháng</strong>. Bạn có thể ghi nhận thu một phần hoặc cập nhật tổng tiền đã nhận. Số tiền này không tự đổi khi sửa lịch dạy.</p>
       </section>
-      <section class="class-section" aria-labelledby="classSessionsHeading">
+      <section class="class-section detail-pane" data-detail-pane="schedule" aria-labelledby="classSessionsHeading">
         <div class="class-section-head"><h3 id="classSessionsHeading">Các ngày học và ngày nghỉ</h3><span id="classSessionSummary" class="muted"></span></div>
         <div id="classDetailSessions"></div>
         <p class="mini-hint">Bạn có thể đánh dấu <strong>Nghỉ / vắng</strong> ngay tại đây. Ngày nghỉ sẽ không tính học phí.</p>
       </section>
-      <section class="class-section" aria-labelledby="messageHeading">
+      <section class="class-section detail-pane" data-detail-pane="message" aria-labelledby="messageHeading">
         <div class="class-section-head"><h3 id="messageHeading">Tin nhắn gửi phụ huynh</h3></div>
         <p class="mini-hint" style="margin:0 0 10px">Tin được soạn tự động từ lịch học. Với tháng hiện tại, chỉ tính các buổi đến hôm nay. Ngày học đã qua mà chưa đánh dấu nghỉ sẽ được xem là đã dạy. Hãy kiểm tra trước khi gửi và sửa nội dung nếu cần.</p>
         <label for="parentMessage" class="field" style="margin:0"><span>Nội dung tin nhắn</span></label>
@@ -416,6 +438,7 @@
         </div>
         <p class="mini-hint">Nhấn <strong>Sao chép</strong> để dán vào Zalo, Messenger hoặc SMS. <strong>Chia sẻ</strong> sẽ mở bảng chia sẻ của thiết bị nếu được hỗ trợ; ứng dụng không tự gửi tin cho phụ huynh.</p>
       </section>
+      <div class="detail-sticky-actions"><button type="button" class="btn" data-detail-tab="message">Nhắn phụ huynh</button><button type="button" class="btn primary" data-detail-tab="salary">✓ Đã thu lương</button></div>
     </div>
   </dialog>
   <input type="file" accept=".json,application/json" id="restoreFile" hidden>
@@ -439,6 +462,9 @@
     const newId = () => (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') ? crypto.randomUUID() : `lop-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     let store = {classes:[], absence:{}, receipts:{}, makeups:[]};
     let currentView = 'dashboard';
+    let classSearch = '';
+    let classFilter = 'all';
+    let detailTab = 'summary';
     let editingMakeupId = null;
     let viewedMonth = today().slice(0,7);
     let selectedDay = today();
@@ -527,7 +553,7 @@
     function setViewedMonth(v){ if(!/^\d{4}-\d{2}$/.test(v))return; const [y,m]=v.split('-').map(Number); if(!Number.isInteger(y) || y<1900 || y>2200 || m<1 || m>12)return; viewedMonth=v; const last=new Date(y,m,0).getDate(); const selNum=selectedDay.slice(0,7)===v ? Number(selectedDay.slice(8)) : Math.min(Number(today().slice(8)),last); selectedDay=ymd(y,m-1,Math.min(selNum,last)); render(); }
     function render(){
       $('#monthPicker').value=viewedMonth;
-      $('#pageTitle').textContent=({dashboard:'Dashboard',calendar:'Lịch dạy',classes:'Lớp học',makeups:'Học bù',payments:'Thu lương',reports:'Báo cáo'})[currentView];
+      $('#pageTitle').textContent=({dashboard:'Tổng quan',calendar:'Lịch dạy',classes:'Lớp học',makeups:'Học bù',payments:'Thu lương',reports:'Báo cáo'})[currentView];
       $('#pageSubtitle').textContent=({dashboard:'Tổng hợp lịch dạy và thu nhập',calendar:'Lịch học thường, học bù và ngày nghỉ',classes:'Quản lý môn học và thông tin phụ huynh',makeups:'Thêm hoặc thay đổi ngày học bù',payments:'Theo dõi tiền đã nhận và còn thu',reports:'Xem lịch sử và sao lưu dữ liệu'})[currentView];
       const info=summarize(viewedMonth);
       $('#mainSalaryLabel').textContent=viewedMonth>=today().slice(0,7) ? 'Lương tháng (dự kiến)' : 'Lương tháng';
@@ -549,7 +575,7 @@
       const ss=monthSessions(viewedMonth);
       $('#dashRegularCount').textContent=ss.filter(s=>s.kind==='regular' && !s.absent).length;
       $('#dashMakeupCount').textContent=ss.filter(s=>s.kind==='makeup' && !s.absent).length;
-      renderCalendar(); renderSelectedDay(); renderClasses(); renderHistory(); renderMakeups(); renderPayments(); renderDashboard();
+      renderCalendar(); renderSelectedDay(); renderClasses(); renderHistory(); renderMakeups(); renderPayments(); renderDashboard(); renderReportChart();
       if($('#classDetailDialog').open && detailClassId) renderClassDetail();
     }
     function renderCalendar(){
@@ -559,8 +585,7 @@
         const date=ymd(y,m-1,d),ss=sessionsOn(date),regular=ss.filter(s=>s.kind==='regular'&&!s.absent).length,makeup=ss.filter(s=>s.kind==='makeup'&&!s.absent).length,absent=ss.filter(s=>s.absent).length;
         const classes=['day',date===selectedDay?'selected':'',date===today()?'today':'',regular?'has-normal':'',makeup?'has-makeup':'',absent?'has-absence':''].filter(Boolean).join(' ');
         const dots=`<span class="calendar-dots">${regular?'<i class="legend-dot normal"></i>':''}${makeup?'<i class="legend-dot makeup"></i>':''}${absent?'<i class="legend-dot absent"></i>':''}</span>`;
-        const line=makeup?`<span class="cal-label makeup">+${makeup} học bù</span>`:regular?`<span class="cal-label">${regular} buổi dạy</span>`:absent?'<span class="cal-label absent">Nghỉ</span>':'';
-        html+=`<button type="button" class="${classes}" data-day="${date}" aria-label="Ngày ${d}, ${regular} buổi thường, ${makeup} buổi học bù, ${absent} nghỉ"><span class="day-number">${d}</span>${ss.length?`${dots}${line}`:''}</button>`;
+        html+=`<button type="button" class="${classes}" data-day="${date}" aria-label="Ngày ${d}, ${regular} buổi thường, ${makeup} buổi học bù, ${absent} nghỉ"><span class="day-number">${d}</span>${ss.length?dots:''}</button>`;
       }
       $('#calendar').innerHTML=html;
     }
@@ -572,12 +597,20 @@
       $('#lessons').innerHTML=ss.map(s=>`<div class="lesson"><div class="lesson-main"><div class="lesson-name">${escapeHTML(s.subject)}</div><div class="lesson-meta">${s.kind==='makeup'?'<span class="makeup-tag">↺ Học bù</span>':'<span class="regular-tag">● Học thường</span>'}${s.note?` · ${escapeHTML(s.note)}`:''}${s.student?` · ${escapeHTML(s.student)}`:''}</div></div><div class="lesson-side"><div class="lesson-pay ${s.absent?'crossed':''}">${fmt(s.fee)}</div><label class="absent-flag"><input type="checkbox" data-absence="${escapeHTML(s.absenceId)}" ${s.absent?'checked':''}><span>Nghỉ / vắng</span></label></div></div>`).join('');
     }
     function renderClasses(){
-      if(!store.classes.length){$('#classList').innerHTML='<div class="empty">Chưa có lớp học nào.<br>Nhấn <strong>+ Thêm lớp</strong> để bắt đầu.</div>';return;}
+      let classes=store.classes.filter(c=>{
+        const rev=revisionForEdit(c,`${viewedMonth}-01`);
+        const active=!c.endDate || c.endDate>=today();
+        if(classFilter==='active'&&!active)return false;
+        if(classFilter==='stopped'&&active)return false;
+        return `${rev.subject} ${rev.student}`.toLocaleLowerCase('vi').includes(classSearch.toLocaleLowerCase('vi'));
+      });
+      $('#classCountLabel').textContent=`${classes.length} lớp`;
+      if(!classes.length){$('#classList').innerHTML='<div class="empty">Không tìm thấy lớp phù hợp. Hãy thử đổi bộ lọc hoặc thêm lớp mới.</div>';return;}
       const all=monthSessions(viewedMonth);
-      $('#classList').innerHTML=store.classes.map(c=>{
-        const rev=revisionForEdit(c,`${viewedMonth}-01`), isStopped=c.endDate && c.endDate<`${viewedMonth}-01`, ss=all.filter(s=>s.id===c.id), counted=ss.filter(s=>!s.absent), paid=counted.reduce((a,s)=>a+s.fee,0), absences=ss.length-counted.length;
-        const status=receiptDisplay(c,viewedMonth), receipt=receiptOf(c.id,viewedMonth);
-        return `<div class="class-card"><button type="button" class="class-open" data-open-class="${escapeHTML(c.id)}" aria-label="Xem chi tiết học phí, thu lương và ngày nghỉ lớp ${escapeHTML(rev.subject)}"><div class="class-top"><div><div class="class-title">${escapeHTML(rev.subject)}</div><div class="class-student">${rev.student?escapeHTML(rev.student):'Không ghi tên học sinh'}</div></div><div class="class-fee">${shortMoney(rev.fee)}/buổi</div></div><div class="chips">${orderDays.filter(d=>rev.weekdays.includes(d)).map(d=>`<span class="chip">${days[d]}</span>`).join('')}${isStopped?'<span class="chip stopped">Đã ngừng</span>':''}<span class="chip ${status.style}">${status.name}</span></div><div class="class-foot"><span>${counted.length} buổi · ${fmt(paid)} · ${absences} nghỉ${receipt?` · Thu ${fmt(receipt.amount)}`:''}</span><span class="view-detail">Xem chi tiết ›</span></div></button><div class="class-controls"><button type="button" class="btn small" data-edit="${escapeHTML(c.id)}">Sửa lịch / học phí</button><button type="button" class="btn small primary" data-open-class="${escapeHTML(c.id)}">${receipt?'Sửa thu lương':'✓ Đã thu lương'}</button></div></div>`;
+      $('#classList').innerHTML=classes.map(c=>{
+        const rev=revisionForEdit(c,`${viewedMonth}-01`), stopped=c.endDate&&c.endDate<today(), ss=all.filter(s=>s.id===c.id), counted=ss.filter(s=>!s.absent), paid=counted.reduce((a,s)=>a+s.fee,0), absences=ss.length-counted.length;
+        const status=receiptDisplay(c,viewedMonth);
+        return `<article class="class-card"><button type="button" class="class-open" data-open-class="${escapeHTML(c.id)}" aria-label="Xem chi tiết lớp ${escapeHTML(rev.subject)}"><span class="class-card-icon" aria-hidden="true">▤</span><span class="class-card-content"><span class="class-title">${escapeHTML(rev.subject)}</span><span class="class-student">${rev.student?escapeHTML(rev.student):'Lớp gia sư'}</span><span class="class-timetable">${orderDays.filter(d=>rev.weekdays.includes(d)).map(d=>days[d]).join(' · ')} · ${shortMoney(rev.fee)}/buổi</span><span class="class-badges"><span class="chip ${stopped?'stopped':'received'}">${stopped?'Đã kết thúc':'Đang dạy'}</span><span class="chip ${status.style}">${status.name}</span></span></span><span class="class-chevron">›</span></button><div class="class-foot"><span>${counted.length} buổi · <strong>${fmt(paid)}</strong>${absences?` · ${absences} nghỉ`:''}</span><button type="button" class="class-edit" data-edit="${escapeHTML(c.id)}" aria-label="Sửa lớp ${escapeHTML(rev.subject)}">Sửa</button></div></article>`;
       }).join('');
     }
     function classSessions(c, month){ return monthSessions(month).filter(s=>s.id===c.id); }
@@ -661,7 +694,7 @@
     }
     function showClassDetail(id){
       if(!store.classes.some(c=>c.id===id))return;
-      detailClassId=id;detailMonth=viewedMonth;renderClassDetail();$('#classDetailDialog').showModal();
+      detailClassId=id;detailMonth=viewedMonth;renderClassDetail();setDetailTab('summary');$('#classDetailDialog').showModal();
     }
     function closeClassDetail(){ $('#classDetailDialog').close(); detailClassId=null; }
     function setDetailMonth(month){
@@ -684,6 +717,27 @@
     }
     function renderHistory(){
       const now=today().slice(0,7); let out=''; for(let i=0;i<6;i++){const month=addMonth(now,-i), data=summarize(month), money=summarizeCollection(month); out+=`<button type="button" data-history="${month}" class="history-item"><span>${monthTitle(month)}</span><strong>${fmt(data.total)}</strong><span>${data.paid} buổi · ${data.absences} vắng</span><span>Đã thu: ${fmt(money.received)}</span><span>Còn thu: ${fmt(money.outstanding)}</span></button>`; } $('#history').innerHTML=out;
+    }
+    function renderReportChart(){
+      const current=viewedMonth;
+      const months=Array.from({length:6},(_,i)=>addMonth(current,i-5));
+      const values=months.map(m=>summarize(m).total);
+      const max=Math.max(...values,1);
+      $('#reportTotal').textContent=fmt(summarize(current).total);
+      const money=summarizeCollection(current);
+      $('#reportCollected').textContent=fmt(money.received);
+      $('#reportOutstanding').textContent=fmt(money.outstanding);
+      $('#reportFootnote').textContent=`${monthTitle(current)} · ${summarize(current).paid} buổi tính lương`;
+      $('#incomeChart').innerHTML=months.map((m,i)=>{
+        const height=Math.max(3,Math.round(values[i]/max*100));
+        return `<button type="button" class="chart-col ${m===current?'current':''}" data-chart-month="${m}" aria-label="${monthTitle(m)}: ${fmt(values[i])}" title="${monthTitle(m)}: ${fmt(values[i])}"><span class="chart-value">${shortMoney(values[i])}</span><span class="chart-track"><span class="chart-bar" style="height:${height}%"></span></span><span class="chart-label">T${Number(m.slice(5))}</span></button>`;
+      }).join('');
+    }
+    function setDetailTab(tab){
+      detailTab=tab;
+      document.querySelectorAll('[data-detail-pane]').forEach(el=>el.classList.toggle('selected',el.dataset.detailPane===tab));
+      document.querySelectorAll('.detail-subnav [data-detail-tab]').forEach(el=>el.classList.toggle('selected',el.dataset.detailTab===tab));
+      if(tab==='message'){ const c=store.classes.find(x=>x.id===detailClassId); if(c && !$('#parentMessage').value.trim())$('#parentMessage').value=buildParentMessage(c,detailMonth); }
     }
     function showForm(id=null){
       editingId=id;
@@ -735,7 +789,7 @@
       store.makeups=store.makeups.filter(m=>m.classId!==editingId);
       if(!persist())return;hideForm();render();notify('Đã xóa lớp');
     }
-    function backup(){const data=JSON.stringify({format:'luong-gia-su-v4',exportedAt:new Date().toISOString(),classes:store.classes,absence:store.absence,receipts:store.receipts,makeups:store.makeups},null,2);
+    function backup(){const data=JSON.stringify({format:'luong-gia-su-v5',exportedAt:new Date().toISOString(),classes:store.classes,absence:store.absence,receipts:store.receipts,makeups:store.makeups},null,2);
       const blob=new Blob([data],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`luong-gia-su-sao-luu-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);notify('Đã tạo file sao lưu JSON');
     }
     async function restore(e){const file=e.target.files?.[0];e.target.value='';if(!file)return;
@@ -794,11 +848,11 @@
       currentView=view;
       document.querySelectorAll('.app-view').forEach(el=>el.classList.toggle('active',el.id===`view-${view}`));
       document.querySelectorAll('.nav-tab').forEach(btn=>{
-        const isActive=btn.dataset.view===view;
+        const isActive=btn.dataset.view===(view==='payments'?'reports':view);
         btn.classList.toggle('active',isActive);
         if(isActive)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
       });
-      $('#pageTitle').textContent=({dashboard:'Dashboard',calendar:'Lịch dạy',classes:'Lớp học',makeups:'Học bù',payments:'Thu lương',reports:'Báo cáo'})[view];
+      $('#pageTitle').textContent=({dashboard:'Tổng quan',calendar:'Lịch dạy',classes:'Lớp học',makeups:'Học bù',payments:'Thu lương',reports:'Báo cáo'})[view];
       $('#pageSubtitle').textContent=({dashboard:'Tổng hợp lịch dạy và thu nhập',calendar:'Lịch học thường, học bù và ngày nghỉ',classes:'Quản lý môn học và thông tin phụ huynh',makeups:'Thêm hoặc thay đổi ngày học bù',payments:'Theo dõi tiền đã nhận và còn thu',reports:'Xem lịch sử và sao lưu dữ liệu'})[view];
       window.scrollTo({top:0,behavior:'instant'});
     }
@@ -809,7 +863,7 @@
         const date=ymd(d.getFullYear(),d.getMonth(),d.getDate());
         for(const s of sessionsOn(date))if(!s.absent)upcoming.push(s);
       }
-      $('#dashboardUpcoming').innerHTML=upcoming.length?upcoming.slice(0,5).map(s=>`<div class="compact-item"><div><strong>${escapeHTML(s.subject)} ${s.kind==='makeup'?'<span class="makeup-tag">Học bù</span>':''}</strong><small>${escapeHTML(dateLabel(s.date))} · ${fmt(s.fee)}</small></div></div>`).join(''):'<div class="empty">Chưa có lịch dạy trong 7 ngày tới.</div>';
+      $('#dashboardUpcoming').innerHTML=upcoming.length?upcoming.slice(0,5).map(s=>`<div class="compact-item"><span class="mini-date"><b>${dateFrom(s.date).getDate()}</b><small>${days[dateFrom(s.date).getDay()]}</small></span><div class="compact-info"><strong>${escapeHTML(s.subject)}</strong><small>${s.kind==='makeup'?'<span class="makeup-tag">Học bù</span>':'<span class="regular-tag">Học thường</span>'} · ${fmt(s.fee)}</small></div></div>`).join(''):'<div class="empty">Chưa có lịch dạy trong 7 ngày tới.</div>';
       const due=store.classes.map(c=>{
         const r=collectionForClass(c,viewedMonth);
         return {id:c.id,name:classRevisionAtEnd(c,viewedMonth).subject,amount:r.outstanding};
@@ -854,12 +908,12 @@
         store.makeups[idx]=record;
       }else store.makeups.push(record);
       if(!persist())return;
-      const newMonth=date.slice(0,7);resetMakeupForm();setViewedMonth(newMonth);
+      const newMonth=date.slice(0,7);resetMakeupForm();$('#makeupEditor').hidden=true;setViewedMonth(newMonth);
       notify('Đã lưu buổi học bù và cập nhật tiền lương');
     }
     function editMakeup(id){
       const m=store.makeups.find(x=>x.id===id);if(!m)return;
-      switchView('makeups');editingMakeupId=id;
+      switchView('makeups');$('#makeupEditor').hidden=false;editingMakeupId=id;
       $('#makeupClass').value=m.classId;$('#makeupDate').value=m.date;$('#makeupNote').value=m.note;
       $('#saveMakeup').textContent='Lưu thay đổi';$('#cancelMakeup').hidden=false;
       $('#makeupForm').scrollIntoView({behavior:'smooth',block:'start'});
@@ -873,9 +927,10 @@
     }
     document.querySelectorAll('.nav-tab').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
     document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.goto)));
-    $('#quickMakeup').addEventListener('click',()=>{switchView('makeups');resetMakeupForm();$('#makeupDate').value=selectedDay;});
+    $('#quickMakeup').addEventListener('click',()=>{switchView('makeups');resetMakeupForm();$('#makeupEditor').hidden=false;$('#makeupDate').value=selectedDay;});
+    $('#toggleMakeupForm').addEventListener('click',()=>{resetMakeupForm();$('#makeupEditor').hidden=false;$('#makeupEditor').scrollIntoView({behavior:'smooth',block:'start'});});
     $('#makeupForm').addEventListener('submit',saveMakeup);
-    $('#cancelMakeup').addEventListener('click',resetMakeupForm);
+    $('#cancelMakeup').addEventListener('click',()=>{resetMakeupForm();$('#makeupEditor').hidden=true;});
     $('#makeupList').addEventListener('click',e=>{
       const edit=e.target.closest('[data-edit-makeup]');if(edit)return editMakeup(edit.dataset.editMakeup);
       const del=e.target.closest('[data-delete-makeup]');if(del)return deleteMakeup(del.dataset.deleteMakeup);
@@ -884,6 +939,12 @@
       const b=e.target.closest('[data-detail-class]');if(b)showClassDetail(b.dataset.detailClass);
     });
 
+    $('#classSearch').addEventListener('input',e=>{classSearch=e.target.value.trim();renderClasses();});
+    document.querySelectorAll('[data-class-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+      classFilter=btn.dataset.classFilter;document.querySelectorAll('[data-class-filter]').forEach(b=>b.classList.toggle('selected',b===btn));renderClasses();
+    }));
+    document.querySelectorAll('#classDetailDialog [data-detail-tab]').forEach(btn=>btn.addEventListener('click',()=>setDetailTab(btn.dataset.detailTab)));
+    $('#incomeChart').addEventListener('click',e=>{const b=e.target.closest('[data-chart-month]');if(b)setViewedMonth(b.dataset.chartMonth);});
     resetMakeupForm();
     render();
     if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) navigator.serviceWorker.register('./sw.js').catch(console.warn);
