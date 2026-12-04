@@ -1,4 +1,4 @@
-const CACHE_NAME = 'luong-gia-su-v5';
+const CACHE_NAME = 'luong-gia-su-v6';
 const FILES = ['./','./index.html','./v5.css','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)).then(()=>self.skipWaiting()));
@@ -11,5 +11,5 @@ self.addEventListener('fetch', event => {
   event.respondWith(fetch(event.request).then(response=>{
     if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}
     return response;
-  }).catch(()=>caches.match(event.request).then(cached=>cached || (event.request.mode==='navigate'?caches.match('./index.html','./v5.css'):Response.error()))));
+  }).catch(()=>caches.match(event.request).then(cached=>cached || (event.request.mode==='navigate'?caches.match('./index.html'):Response.error()))));
 });

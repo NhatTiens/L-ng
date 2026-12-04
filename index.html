@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#075e55">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="icon" href="./icon-192.png" type="image/png">
-  <title>Lương Gia Sư – V5</title>
+  <title>Lương Gia Sư – V6</title>
   <style>
     :root { color-scheme:light; --bg:#f4f7f6; --surface:#fff; --ink:#15312e; --muted:#697f7a; --line:#dfe8e5; --mint:#e9f6f0; --green:#0b6b61; --dark:#084f49; --blue:#ecf2ff; --warn:#a94d33; --warnbg:#fff0e9; --shadow:0 10px 35px rgba(18,56,50,.055); --radius:19px; }
     * { box-sizing:border-box; }
@@ -278,6 +278,31 @@
     @media (prefers-reduced-motion: reduce){.app-view.active{animation:none}}
   </style>
   <link rel="stylesheet" href="./v5.css">
+<style id="v6-responsive">
+  html {width:100%;min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body {width:100%;min-width:0;min-height:100vh;min-height:100dvh;}
+  .wrap {width:auto;max-width:none;margin-left:max(12px,env(safe-area-inset-left));margin-right:max(12px,env(safe-area-inset-right));}
+  .site-header {padding-top:env(safe-area-inset-top,0px);}
+  main,.app-main,.app-view,.panel,.class-card,.compact-item,.compact-info,.class-top>div,.receipt-fields>* {min-width:0;}
+  input:not([type=checkbox]):not([type=radio]),select,textarea {font-size:16px!important;min-width:0;max-width:100%;}
+  .field select {width:100%;min-height:45px;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);}
+  button,a,input,select,textarea {touch-action:manipulation;}
+  .class-title,.class-student,.class-fee,.lesson-name,.lesson-meta,.compact-item strong,.compact-item small,.cal-label,.day-pay,.receipt-note {overflow-wrap:anywhere;white-space:normal;}
+  .day,.chart-col,.kpi-ribbon>div,.summary-card,.collection-card {min-width:0;}
+  .receipt-actions .btn {min-width:0;}
+  .v6-settlement {padding:10px 12px;border-radius:10px;background:#fff3df;color:#785800;font-size:13px;margin-top:10px;}
+  .v6-settlement[hidden] {display:none;}
+  dialog {max-width:calc(100% - 24px);max-height:90vh;max-height:90dvh;}
+  @media(max-width:760px){
+    .tab-nav.wrap {margin:0;width:100%;max-width:none;bottom:0;padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right));padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));}
+    .app-main {padding-bottom:calc(100px + env(safe-area-inset-bottom,0px));}
+    .nav-tab {min-width:0;white-space:normal;}
+    .class-foot,.class-details {flex-wrap:wrap;}
+    .months,.detail-months,.main-months {min-width:0;}
+    .month-picker {min-width:0;}
+  }
+  @media(max-width:360px){.summary {grid-template-columns:repeat(2,minmax(0,1fr));}.summary-card:first-child {grid-column:1/-1;}.class-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr));}.day-pay,.cal-label {font-size:9px;}}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -361,7 +386,7 @@
 
     <section id="view-payments" class="app-view" aria-label="Quản lý thu lương">
       <div class="section-switch"><button type="button" data-goto="reports">Tổng hợp</button><button type="button" data-goto="payments" class="active">Thu lương</button></div>
-      <div class="summary payment-summary"><div class="summary-card"><div class="label">Đã thu trong tháng</div><strong id="paymentReceived">0 ₫</strong><div class="hint">Đã xác nhận thanh toán</div></div><div class="summary-card"><div class="label">Còn chưa thu</div><strong id="paymentPending">0 ₫</strong><div class="hint">Các buổi đã đến ngày</div></div><div class="summary-card"><div class="label">Dự kiến</div><strong id="paymentProjected">0 ₫</strong><div class="hint">Không gồm buổi vắng</div></div></div>
+      <div class="summary payment-summary"><div class="summary-card"><div class="label">Đã thu trong tháng</div><strong id="paymentReceived">0 ₫</strong><div class="hint">Đã xác nhận thanh toán</div></div><div class="summary-card"><div class="label">Còn chưa thu</div><strong id="paymentPending">0 ₫</strong><div class="hint">Theo hình thức thu của từng lớp</div></div><div class="summary-card"><div class="label">Dự kiến</div><strong id="paymentProjected">0 ₫</strong><div class="hint">Không gồm buổi vắng</div></div></div>
       <section class="panel"><div class="panel-head"><div><h3>Học phí theo lớp</h3><p class="subtitle">Chọn lớp để ghi ngày và số tiền đã nhận</p></div></div><div id="paymentList" class="class-grid"></div></section>
     </section>
 
@@ -371,7 +396,7 @@
       <div class="reports-breakdown"><div class="breakdown collected"><span>✓ Đã thu</span><strong id="reportCollected">0 ₫</strong></div><div class="breakdown outstanding"><span>◷ Còn thu</span><strong id="reportOutstanding">0 ₫</strong></div></div>
       <section class="panel" aria-labelledby="chartTitle"><div class="panel-head"><div><h3 id="chartTitle">Biểu đồ thu nhập</h3><p class="subtitle">6 tháng gần đây</p></div></div><div id="incomeChart" class="income-chart" role="img" aria-label="Biểu đồ thu nhập sáu tháng"></div></section>
       <section class="panel history-panel"><div class="panel-head"><div><h3>Lịch sử thu nhập</h3><p class="subtitle">Xem lại số buổi và học phí theo tháng</p></div></div><div id="history" class="history-grid"></div></section>
-      <section class="panel backup-panel"><div class="panel-head"><div><h3>Sao lưu dữ liệu</h3><p class="subtitle">Giữ dữ liệu an toàn khi đổi điện thoại</p></div></div><div class="settings-actions"><button type="button" id="backupBtn" class="btn primary">↓ Sao lưu JSON</button><button type="button" id="restoreBtn" class="btn">↑ Khôi phục JSON</button></div><p class="mini-hint">Dữ liệu vẫn được lưu cục bộ trên iPhone và sử dụng khóa lưu V3/V4. Hãy sao lưu trước khi nâng cấp hoặc đổi thiết bị. App chưa tự đồng bộ giữa các máy.</p><div class="version-note">Lương Gia Sư V5 · Giao diện thiết kế lại</div></section>
+      <section class="panel backup-panel"><div class="panel-head"><div><h3>Sao lưu dữ liệu</h3><p class="subtitle">Giữ dữ liệu an toàn khi đổi điện thoại</p></div></div><div class="settings-actions"><button type="button" id="backupBtn" class="btn primary">↓ Sao lưu JSON</button><button type="button" id="restoreBtn" class="btn">↑ Khôi phục JSON</button></div><p class="mini-hint">Dữ liệu vẫn được lưu cục bộ trên iPhone và sử dụng khóa lưu V3/V4. Hãy sao lưu trước khi nâng cấp hoặc đổi thiết bị. App chưa tự đồng bộ giữa các máy.</p><div class="version-note">Lương Gia Sư V6 · Thu học phí linh hoạt</div></section>
     </section>
     </div>
   </main>
@@ -381,6 +406,7 @@
       <label class="field"><span>Tên môn / lớp *</span><input type="text" id="subject" maxlength="80" placeholder="Ví dụ: Toán 11 – Minh Anh" required></label>
       <label class="field"><span>Tên học sinh <small>(không bắt buộc)</small></span><input type="text" id="student" maxlength="80" placeholder="Ví dụ: Minh Anh"></label>
       <label class="field"><span>Tiền 1 buổi (VNĐ) *</span><input type="number" id="fee" inputmode="numeric" min="0" step="1000" placeholder="Ví dụ: 200000" required></label>
+      <label class="field"><span>Hình thức thu học phí</span><select id="paymentMode"><option value="earned">Thu theo số buổi đã dạy</option><option value="advance">Thu trước học phí cả tháng</option></select><small>Áp dụng từ tháng chứa ngày hiệu lực. Học phí vẫn tính theo lịch, ngày nghỉ và học bù.</small></label>
       <div class="field"><span>Học vào thứ mấy? *</span><div class="week-select" id="weekSelect" role="group" aria-label="Chọn các thứ học">
         <label><input type="checkbox" value="1"><span>T2</span></label><label><input type="checkbox" value="2"><span>T3</span></label><label><input type="checkbox" value="3"><span>T4</span></label><label><input type="checkbox" value="4"><span>T5</span></label><label><input type="checkbox" value="5"><span>T6</span></label><label><input type="checkbox" value="6"><span>T7</span></label><label><input type="checkbox" value="0"><span>CN</span></label>
       </div></div>
@@ -411,11 +437,13 @@
       <section class="receipt-section detail-pane" data-detail-pane="salary" aria-labelledby="receiptHeading">
         <div class="receipt-heading"><h3 id="receiptHeading">Thu lương tháng này của lớp</h3><span id="receiptStatus" class="receipt-status">Chưa thu</span></div>
         <p class="receipt-note" id="receiptSummary"></p>
+        <p class="v6-settlement" id="receiptSettlement" hidden></p>
         <div class="receipt-fields">
           <label class="field"><span>Tổng tiền đã nhận trong tháng (VNĐ)</span><input id="receiptAmount" type="number" min="0" max="1000000000000" step="1000" inputmode="numeric" placeholder="Ví dụ: 1200000"></label>
           <label class="field"><span>Ngày nhận tiền</span><input id="receiptDate" type="date"></label>
         </div>
         <div class="receipt-actions">
+          <button type="button" class="btn" id="fillReceiptV6">Điền đủ học phí phải thu</button>
           <button type="button" class="btn primary" id="saveReceipt">✓ Lưu đã thu lương</button>
           <button type="button" class="btn danger" id="clearReceipt" hidden>↶ Bỏ đánh dấu đã thu</button>
         </div>
@@ -428,7 +456,7 @@
       </section>
       <section class="class-section detail-pane" data-detail-pane="message" aria-labelledby="messageHeading">
         <div class="class-section-head"><h3 id="messageHeading">Tin nhắn gửi phụ huynh</h3></div>
-        <p class="mini-hint" style="margin:0 0 10px">Tin được soạn tự động từ lịch học. Với tháng hiện tại, chỉ tính các buổi đến hôm nay. Ngày học đã qua mà chưa đánh dấu nghỉ sẽ được xem là đã dạy. Hãy kiểm tra trước khi gửi và sửa nội dung nếu cần.</p>
+        <p class="mini-hint" style="margin:0 0 10px">Tin được soạn theo hình thức thu của lớp: theo buổi đã dạy hoặc lịch học cả tháng. Ngày học đã qua mà chưa đánh dấu nghỉ sẽ được xem là đã dạy. Hãy kiểm tra trước khi gửi và sửa nội dung nếu cần.</p>
         <label for="parentMessage" class="field" style="margin:0"><span>Nội dung tin nhắn</span></label>
         <textarea id="parentMessage" class="parent-message" rows="10" aria-label="Nội dung tin nhắn gửi phụ huynh"></textarea>
         <div class="message-actions">
@@ -481,7 +509,7 @@
         if(c.endDate && !validDate(c.endDate)) throw Error('Ngày ngừng lớp không hợp lệ');
         const revisions=c.revisions.map(r=>{
           if(!validDate(r.effective) || typeof r.subject!=='string' || r.subject.length>80 || !r.subject.trim() || typeof r.student!=='string' || r.student.length>80 || !Number.isSafeInteger(r.fee) || r.fee<0 || r.fee>1000000000 || !Array.isArray(r.weekdays) || r.weekdays.length<1 || r.weekdays.length>7 || !r.weekdays.every(d=>Number.isInteger(d) && d>=0 && d<=6)) throw Error('Nội dung lớp không hợp lệ');
-          return {effective:r.effective,subject:r.subject,student:r.student,fee:r.fee,weekdays:[...new Set(r.weekdays)]};
+          return {effective:r.effective,subject:r.subject,student:r.student,fee:r.fee,weekdays:[...new Set(r.weekdays)],paymentMode:r.paymentMode==='advance'?'advance':'earned'};
         }).sort((a,b)=>a.effective.localeCompare(b.effective));
         return {id:c.id, endDate:c.endDate || null, revisions};
       });
@@ -532,9 +560,14 @@
     function summarize(month){ const ss=monthSessions(month), paid=ss.filter(s=>!s.absent), earlier=paid.filter(s=>s.date<=today()), absent=ss.filter(s=>s.absent); return {total:paid.reduce((a,s)=>a+s.fee,0), earned:earlier.reduce((a,s)=>a+s.fee,0), paid:paid.length, already:earlier.length, absences:absent.length, lost:absent.reduce((a,s)=>a+s.fee,0)}; }
     function receiptKey(classId,month){return `${classId}|${month}`;}
     function receiptOf(classId,month){return store.receipts[receiptKey(classId,month)] || null;}
+    function paymentMode(c,month){
+      return classRevisionAtEnd(c,month).paymentMode === 'advance' ? 'advance' : 'earned';
+    }
+    function paymentLabel(mode){return mode==='advance'?'Thu đầu tháng':'Thu theo buổi đã dạy';}
     function collectionForClass(c,month){
       const d=detailsForClass(c,month), receipt=receiptOf(c.id,month), received=receipt?.amount || 0;
-      return {d,receipt,received,outstanding:Math.max(0,d.reportPay-received)};
+      const mode=paymentMode(c,month), due=mode==='advance'?d.monthlyPay:d.reportPay;
+      return {d,receipt,received,mode,due,outstanding:Math.max(0,due-received),overpaid:Math.max(0,received-d.monthlyPay)};
     }
     function summarizeCollection(month){
       let received=0,outstanding=0,receivedClasses=0,outstandingClasses=0;
@@ -542,10 +575,11 @@
       return {received,outstanding,receivedClasses,outstandingClasses};
     }
     function receiptDisplay(c,month){
-      const {d,receipt,received}=collectionForClass(c,month);
-      if(!receipt)return d.reportPay>0 ? {name:'Chưa thu',style:'unpaid'} : {name:'Chưa phát sinh',style:'none'};
-      if(received<d.reportPay)return {name:'Đã thu một phần',style:'partial'};
-      if(d.monthlyPay>received && month>=today().slice(0,7))return {name:'Đã thu đến hiện tại',style:'received'};
+      const {d,receipt,received,due,overpaid}=collectionForClass(c,month);
+      if(overpaid>0)return {name:'Thu thừa',style:'partial'};
+      if(!receipt)return due>0?{name:'Chưa thu',style:'unpaid'}:{name:'Chưa phát sinh',style:'none'};
+      if(received<due)return {name:'Đã thu một phần',style:'partial'};
+      if(received<d.monthlyPay)return {name:'Đã thu đến hiện tại',style:'received'};
       return {name:'Đã thu đủ',style:'received'};
     }
     function monthTitle(m){const [y,mo]=m.split('-');return `Tháng ${Number(mo)}/${y}`; }
@@ -623,6 +657,21 @@
     function classRevisionAtEnd(c,month){ const [y,m]=month.split('-').map(Number);return revisionForEdit(c,ymd(y,m-1,new Date(y,m,0).getDate())); }
     function buildParentMessage(c,month){
       const rev=classRevisionAtEnd(c,month), d=detailsForClass(c,month);
+      const collection=collectionForClass(c,month);
+      if(collection.mode==='advance'){
+        const student=rev.student?` của em ${rev.student}`:'';
+        const lines=[`Dạ em gửi cô/chú thông tin học phí lớp ${rev.subject}${student} trong ${monthTitle(month).toLowerCase()} ạ.`, '',
+          `• Hình thức: Thu trước theo lịch học cả tháng.`,
+          `• Số buổi dự kiến tính phí: ${d.scheduled.length} buổi.`,
+          `• Lịch học tính phí: ${formattedDates(d.scheduled)}.`,
+          `• Số buổi nghỉ/vắng không tính phí: ${d.absences.length} buổi.`,
+          `• Tổng học phí theo lịch hiện tại: ${fmt(collection.due)}.`,
+          `• Đã nhận: ${fmt(collection.received)}.`,
+          `• Còn phải thu: ${fmt(collection.outstanding)}.`];
+        if(collection.overpaid)lines.push(`• Thu thừa so với lịch hiện tại: ${fmt(collection.overpaid)} (cần thống nhất hoàn hoặc bù trừ).`);
+        lines.push('','Học phí sẽ được đối chiếu nếu lịch học thay đổi. Em cảm ơn cô/chú ạ!');
+        return lines.join('\n');
+      }
       const currentMonth=today().slice(0,7), status=month<currentMonth?'tổng kết':month===currentMonth?'tạm tính':'lịch dự kiến';
       const student=rev.student?` của em ${rev.student}`:'';
       const reportAbsences=d.report.filter(s=>s.absent), futureAbsences=d.absences.filter(s=>s.date>today());
@@ -664,8 +713,11 @@
       const collection=collectionForClass(c,detailMonth), status=receiptDisplay(c,detailMonth);
       $('#receiptStatus').textContent=status.name;
       $('#receiptStatus').className=`receipt-status ${status.style==='received'?'paid':status.style==='partial'?'partial':status.style==='none'?'empty':''}`;
-      $('#receiptSummary').textContent=`Đã đến ngày dạy: ${fmt(d.reportPay)} · Đã nhận: ${fmt(collection.received)} · Chưa thu: ${fmt(collection.outstanding)}${collection.receipt?` · Ngày nhận gần nhất: ${dateFrom(collection.receipt.receivedAt).toLocaleDateString('vi-VN')}`:''}.`;
-      $('#receiptAmount').value=collection.receipt?.amount ?? (d.reportPay||'');
+      $('#receiptSummary').textContent=`${paymentLabel(collection.mode)} · Học phí dự kiến: ${fmt(d.monthlyPay)} · Lương đã đến ngày: ${fmt(d.reportPay)} · Phải thu: ${fmt(collection.due)} · Đã nhận: ${fmt(collection.received)} · Còn thu: ${fmt(collection.outstanding)}.`;
+      $('#receiptSettlement').hidden=!collection.overpaid;
+      $('#receiptSettlement').textContent=collection.overpaid?`Thu thừa ${fmt(collection.overpaid)} so với lịch hiện tại. Cần đối chiếu hoàn tiền hoặc bù trừ thủ công; app không tự sửa tiền đã nhận.`:'';
+      $('#receiptAmount').value=collection.receipt?.amount ?? (collection.due||'');
+      $('#fillReceiptV6').disabled=collection.due<=0 || collection.received>collection.due;
       $('#receiptDate').value=collection.receipt?.receivedAt || today();
       $('#clearReceipt').hidden=!collection.receipt;
       $('#classSessionSummary').textContent=`${d.ss.length} buổi (${d.ss.filter(s=>s.kind==='makeup').length} học bù)`;
@@ -679,13 +731,19 @@
       const c=store.classes.find(x=>x.id===detailClassId);if(!c)return;
       const amount=Number($('#receiptAmount').value),receivedAt=$('#receiptDate').value;
       if(!$('#receiptAmount').value.trim() || !Number.isSafeInteger(amount) || amount<=0 || amount>1000000000000 || !validDate(receivedAt)){alert('Hãy nhập số tiền thực nhận lớn hơn 0 và ngày nhận hợp lệ. Nếu chưa nhận tiền, hãy chọn Bỏ đánh dấu đã thu.');return;}
-      const d=detailsForClass(c,detailMonth);
-      if(amount>d.reportPay && !confirm(`Số tiền nhập (${fmt(amount)}) lớn hơn số học phí đã đến ngày (${fmt(d.reportPay)}). Nếu phụ huynh trả trước, bạn vẫn có thể lưu. Tiếp tục?`))return;
+      const collection=collectionForClass(c,detailMonth);
+      if(receivedAt>today()){alert('Ngày nhận tiền không được ở tương lai.');return;}
+      if(amount>collection.due && !confirm(`Số tiền nhập (${fmt(amount)}) lớn hơn học phí phải thu (${fmt(collection.due)}). Bạn có chắc đã nhận số tiền này?`))return;
       const key=receiptKey(c.id,detailMonth), old=store.receipts[key];
       store.receipts[key]={amount,receivedAt};
       if(!persist()){if(old)store.receipts[key]=old;else delete store.receipts[key];return;}
       render();notify(`Đã ghi nhận thu ${fmt(amount)} của ${monthTitle(detailMonth).toLowerCase()}`);
     }
+    document.querySelector('#fillReceiptV6').addEventListener('click',()=>{
+      const c=store.classes.find(x=>x.id===detailClassId);if(!c)return;
+      const r=collectionForClass(c,detailMonth);
+      if(r.received<=r.due && r.due>0)$('#receiptAmount').value=r.due;
+    });
     function clearReceipt(){
       const key=receiptKey(detailClassId,detailMonth),old=store.receipts[key];if(!old)return;
       if(!confirm(`Bỏ ghi nhận đã thu ${fmt(old.amount)} của ${monthTitle(detailMonth).toLowerCase()}? Lịch dạy và ngày nghỉ sẽ được giữ nguyên.`))return;
@@ -748,6 +806,7 @@
       $('#subject').value=rev?.subject || '';
       $('#student').value=rev?.student || '';
       $('#fee').value=rev?.fee ?? '';
+      $('#paymentMode').value=c?paymentMode(c,viewedMonth):'earned';
       $('#effective').value=`${viewedMonth}-01`;
       $('#effectiveLabel').textContent=c?'Áp dụng thay đổi từ ngày *':'Bắt đầu dạy từ ngày *';
       $('#effectiveHint').textContent=c?'Các ngày trước mốc này được giữ nguyên lịch và mức lương cũ.':'Lịch sẽ tự xuất hiện từ ngày này trở đi.';
@@ -765,7 +824,10 @@
       const weekdays=[...document.querySelectorAll('#weekSelect input:checked')].map(x=>Number(x.value));
       if(!subject || !Number.isSafeInteger(fee) || fee<0 || fee>1000000000 || !validDate(effective) || !weekdays.length){alert('Vui lòng nhập tên lớp, số tiền hợp lệ, ngày hiệu lực và chọn ít nhất một thứ học.');return;}
       if(subject.length>80 || student.length>80){alert('Tên môn/học sinh quá dài.');return;}
-      const rev={effective,subject,student,fee,weekdays};
+      const selectedMode=$('#paymentMode').value==='advance'?'advance':'earned';
+      const existing=editingId?store.classes.find(x=>x.id===editingId):null;
+      if(existing && paymentMode(existing,effective.slice(0,7))!==selectedMode && !confirm('Đổi hình thức thu cho tháng chứa ngày hiệu lực và các tháng sau theo lịch phiên bản? Số tiền đã nhận không thay đổi.'))return;
+      const rev={effective,subject,student,fee,weekdays,paymentMode:selectedMode};
       if(editingId){const c=store.classes.find(x=>x.id===editingId);if(!c)return;
         if(c.endDate && effective>c.endDate){alert('Lớp này đã ngừng. Bạn có thể chỉnh sửa từ ngày trước khi ngừng, hoặc tạo một lớp mới.');return;}
         const idx=c.revisions.findIndex(r=>r.effective===effective);
@@ -789,7 +851,7 @@
       store.makeups=store.makeups.filter(m=>m.classId!==editingId);
       if(!persist())return;hideForm();render();notify('Đã xóa lớp');
     }
-    function backup(){const data=JSON.stringify({format:'luong-gia-su-v5',exportedAt:new Date().toISOString(),classes:store.classes,absence:store.absence,receipts:store.receipts,makeups:store.makeups},null,2);
+    function backup(){const data=JSON.stringify({format:'luong-gia-su-v6',exportedAt:new Date().toISOString(),classes:store.classes,absence:store.absence,receipts:store.receipts,makeups:store.makeups},null,2);
       const blob=new Blob([data],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`luong-gia-su-sao-luu-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);notify('Đã tạo file sao lưu JSON');
     }
     async function restore(e){const file=e.target.files?.[0];e.target.value='';if(!file)return;
@@ -873,7 +935,7 @@
     function renderPayments(){
       $('#paymentList').innerHTML=store.classes.length?store.classes.map(c=>{
         const rev=classRevisionAtEnd(c,viewedMonth),r=collectionForClass(c,viewedMonth),status=receiptDisplay(c,viewedMonth);
-        return `<div class="class-card"><div style="padding:16px"><div class="class-top"><div><div class="class-title">${escapeHTML(rev.subject)}</div><div class="class-student">${rev.student?escapeHTML(rev.student):'Lớp học'}</div></div><span class="chip ${status.style}">${status.name}</span></div><p class="mini-hint">Đã đến ngày: <strong>${fmt(r.d.reportPay)}</strong> · Đã nhận: <strong>${fmt(r.received)}</strong></p><div class="class-foot"><strong>Chưa thu: ${fmt(r.outstanding)}</strong><button type="button" class="btn primary small" data-detail-class="${escapeHTML(c.id)}">Ghi nhận thu ›</button></div></div></div>`;
+        return `<div class="class-card"><div style="padding:16px"><div class="class-top"><div><div class="class-title">${escapeHTML(rev.subject)}</div><div class="class-student">${rev.student?escapeHTML(rev.student):'Lớp học'}</div></div><span class="chip ${status.style}">${status.name}</span></div><p class="mini-hint">${paymentLabel(r.mode)} · Phải thu: <strong>${fmt(r.due)}</strong> · Đã nhận: <strong>${fmt(r.received)}</strong>${r.overpaid?` · Thu thừa: ${fmt(r.overpaid)}`:''}</p><div class="class-foot"><strong>Chưa thu: ${fmt(r.outstanding)}</strong><button type="button" class="btn primary small" data-detail-class="${escapeHTML(c.id)}">Ghi nhận thu ›</button></div></div></div>`;
       }).join(''):'<div class="empty">Chưa có lớp nào để quản lý thu lương.</div>';
     }
     function renderMakeups(){
