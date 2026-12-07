@@ -538,7 +538,7 @@
       }
       return {classes,absence,receipts,makeups};
     }
-    function persist(){ try { localStorage.setItem(KEY,JSON.stringify(store)); return true; } catch(e) { alert('Không thể lưu dữ liệu trên thiết bị. Hãy kiểm tra dung lượng hoặc chế độ riêng tư.'); return false; } }
+    function persist(){ try { localStorage.setItem(KEY,JSON.stringify(store)); window.dispatchEvent(new Event("tutor-salary-change")); return true; } catch(e) { alert('Không thể lưu dữ liệu trên thiết bị. Hãy kiểm tra dung lượng hoặc chế độ riêng tư.'); return false; } }
     function notify(message){ const t=$('#toast'); t.textContent=message; t.classList.add('show'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>t.classList.remove('show'),2600); }
     function versionAt(c,date){ if(c.endDate && date>c.endDate) return null; let rev=null; for(const r of c.revisions){ if(r.effective<=date) rev=r; else break; } return rev; }
     function revisionForEdit(c,date){ return versionAt(c,date) || [...c.revisions].reverse().find(r=>r.effective<=date) || c.revisions[0]; }
@@ -1011,5 +1011,6 @@
     render();
     if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) navigator.serviceWorker.register('./sw.js').catch(console.warn);
   </script>
+<script src="./tutor-sync.js"></script>
 </body>
 </html>
