@@ -539,6 +539,20 @@
       return {classes,absence,receipts,makeups};
     }
     function persist(){ try { localStorage.setItem(KEY,JSON.stringify(store)); window.dispatchEvent(new Event("tutor-salary-change")); return true; } catch(e) { alert('Không thể lưu dữ liệu trên thiết bị. Hãy kiểm tra dung lượng hoặc chế độ riêng tư.'); return false; } }
+
+    // BEGIN G8.5 TUTOR IMPORT
+    window.tutorSalaryImport = function(record, mapping) {
+      const raw=localStorage.getItem(KEY);
+      if(!raw || JSON.stringify(validate(JSON.parse(raw)))!==JSON.stringify(store)) throw Error('Dữ liệu đã thay đổi hoặc chưa được lưu. Mở lại app và kiểm tra.');
+      if(store.classes.some(c=>c.id===record.id)) return false;
+      const next=validate({...store,classes:[...store.classes,record]});
+      const mapKey='tutor-sync-times-v1', before=localStorage.getItem(mapKey), map=JSON.parse(before||'{}');
+      // Mapping is written first. If salary persistence fails, revert mapping; no ack is sent.
+      try { localStorage.setItem(mapKey,JSON.stringify({...map,...mapping})); localStorage.setItem(KEY,JSON.stringify(next)); }
+      catch(e) { try { if(before===null)localStorage.removeItem(mapKey);else localStorage.setItem(mapKey,before); } catch{} throw e; }
+      store=next;render();window.dispatchEvent(new Event("tutor-salary-change"));return true;
+    };
+    // END G8.5 TUTOR IMPORT
     function notify(message){ const t=$('#toast'); t.textContent=message; t.classList.add('show'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>t.classList.remove('show'),2600); }
     function versionAt(c,date){ if(c.endDate && date>c.endDate) return null; let rev=null; for(const r of c.revisions){ if(r.effective<=date) rev=r; else break; } return rev; }
     function revisionForEdit(c,date){ return versionAt(c,date) || [...c.revisions].reverse().find(r=>r.effective<=date) || c.revisions[0]; }
